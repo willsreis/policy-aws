@@ -1,0 +1,12 @@
+# Copie apenas os blocos necessários para eks/imports.tf quando o recurso já
+# existir na AWS e ainda não estiver no state. Remova após o primeiro apply.
+
+import {
+  to = aws_eks_access_entry.wcurso2
+  id = "eks-lab-dev:arn:aws:iam::248385580901:user/wcurso2"
+}
+
+import {
+  to = aws_eks_access_policy_association.wcurso2_cluster_admin
+  id = "eks-lab-dev#arn:aws:iam::248385580901:user/wcurso2#arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+}
