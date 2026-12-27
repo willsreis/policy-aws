@@ -7,6 +7,21 @@ data "aws_iam_policy_document" "terraform_github_deploy" {
   }
 
   statement {
+    sid    = "TerraformPlatformWebACL"
+    effect = "Allow"
+    actions = [
+      "wafv2:CreateWebACL",
+      "wafv2:GetWebACL",
+      "wafv2:UpdateWebACL",
+      "wafv2:DeleteWebACL",
+      "wafv2:ListTagsForResource",
+      "wafv2:TagResource",
+      "wafv2:UntagResource",
+    ]
+    resources = ["arn:aws:wafv2:us-east-1:248385580901:regional/webacl/eks-lab-dev-platform-waf/*"]
+  }
+
+  statement {
     sid       = "TerraformStateBucketLocation"
     effect    = "Allow"
     actions   = ["s3:GetBucketLocation"]
