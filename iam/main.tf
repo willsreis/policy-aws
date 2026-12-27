@@ -21,6 +21,14 @@ data "aws_iam_policy_document" "terraform_github_deploy" {
     resources = ["arn:aws:wafv2:us-east-1:248385580901:regional/webacl/eks-lab-dev-platform-waf/*"]
   }
 
+  # WAF also authorizes the managed rule sets referenced by the Web ACL.
+  statement {
+    sid       = "TerraformPlatformWebACLManagedRules"
+    effect    = "Allow"
+    actions   = ["wafv2:CreateWebACL", "wafv2:UpdateWebACL"]
+    resources = ["arn:aws:wafv2:us-east-1:248385580901:regional/managedruleset/*/*"]
+  }
+
   statement {
     sid       = "TerraformStateBucketLocation"
     effect    = "Allow"
